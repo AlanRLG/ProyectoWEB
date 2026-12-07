@@ -1,42 +1,11 @@
-<!DOCTYPE html>
-<html lang="es">
+<?php
+    require("inc/sesion.php");
+    $titulo = "Inicio";
+    $pagina = "inicio";
+    $sin_encabezado = true;
+    require("inc/encabezado.php");
+?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Equipo 1 - 4CM5">
-    <title>Inicio | Tienda IPN </title>
-
-    <link rel="icon" href="img/logos/logo_equipo.png" type="image/png">
-    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/estilos.css">
-</head>
-
-<body>
-
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <img src="img/logos/logo_equipo.png" alt="Logo del Equipo 1">
-                <span class="ms-2 fs-5 fw-bold d-none d-sm-block">Tienda IPN</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Mostrar u ocultar la navegación">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link activo" aria-current="page" href="index.html">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
-                    <li class="nav-item"><a class="nav-link" href="inventario.html">Inventario</a></li>
-                    <li class="nav-item"><a class="nav-link" href="registro.html">Registro</a></li>
-                    <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    
     <main class="container my-5">
 
         <section class="seccion-institucional text-center" aria-labelledby="titulo-bienvenida">
@@ -47,7 +16,7 @@
                 presumir tu orgullo politécnico.
             </p>
             <p class="fst-italic fs-5 mb-4">“La Técnica al Servicio de la Patria”</p>
-            <a href="catalogo.html" class="btn btn-guinda px-4">Explorar el catálogo</a>
+            <a href="catalogo.php" class="btn btn-guinda px-4">Explorar el catálogo</a>
         </section>
 
 
@@ -179,38 +148,4 @@
 
     </main>
 
-    <footer>
-        <div class="container contenedor-footer">
-            <img src="img/logos/logo_ipn.png" alt="Logo del Instituto Politécnico Nacional" class="imagen-footer">
-
-            <div class="contenedor-central-footer">
-                <div class="bloque-texto">
-                    <p class="mb-0">Tienda IPN | Instituto Politécnico Nacional - ESCOM &copy; 2026</p>
-                    <small>Desarrollado para la materia Tecnologías para el Desarrollo de Aplicaciones Web</small>
-                </div>
-                <div class="bloque-redes">
-                    <small class="fw-bold">Redes sociales</small>
-                    <ul class="list-unstyled mb-0 lista-redes-footer">
-                        <li><a href="https://www.facebook.com/share/1BSBQNFr3F/" class="footer-link"
-                                target="_blank" rel="noopener noreferrer">Facebook: escomipnmx</a></li>
-                        <li><a href="https://www.instagram.com/escom_ipn_mx" class="footer-link" target="_blank"
-                                rel="noopener noreferrer">Instagram: escom_ipn_mx</a></li>
-                        <li><a href="https://www.tiktok.com/@escom_ipn_mx" class="footer-link" target="_blank"
-                                rel="noopener noreferrer">TikTok: escom_ipn_mx</a></li>
-                        <li><a href="https://x.com/escomunidad/" class="footer-link" target="_blank"
-                                rel="noopener noreferrer">Twitter: @escomunidad</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="d-flex align-items-center gap-2">
-                <img src="img/logos/logo_equipo.png" alt="Logo del equipo" class="imagen-footer">
-                <img src="img/logos/logo_escom.png" alt="Logo ESCOM" class="imagen-footer logo-escom-footer">
-            </div>
-        </div>
-    </footer>
-
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-</body>
-
-</html>
+<?php require("inc/pie.php"); ?>

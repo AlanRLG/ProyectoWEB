@@ -1,0 +1,63 @@
+<?php
+    require("inc/sesion.php");
+    requiere_rol(array("admin"));
+
+    $usuarios = mysqli_query($conexion, "SELECT id, usuario, correo, escuela, origen, rol, fecha_alta FROM usuarios
+        ORDER BY FIELD(rol, 'admin', 'almacen', 'cliente'), usuario");
+    $nombres_rol = array("admin" => "Administrador", "almacen" => "Encargado de almacén", "cliente" => "Cliente");
+
+    $titulo = "Usuarios registrados";
+    $pagina = "usuarios";
+    require("inc/encabezado.php");
+?>
+
+    <main class="container pb-4">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="mb-0">Usuarios</h2>
+            <a href="usuario_formulario.php" class="btn btn-guinda">Dar de alta usuario</a>
+        </div>
+
+        <div class="table-responsive shadow-sm rounded bg-white">
+            <table class="table table-striped table-hover align-middle mb-0 tabla-inventario">
+                <caption class="px-3 pb-3">Clientes, encargados de almacén y administradores.</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Usuario</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col">Escuela de procedencia</th>
+                        <th scope="col" class="text-center">Origen</th>
+                        <th scope="col" class="text-center">Rol</th>
+                        <th scope="col">Alta</th>
+                        <th scope="col" class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+<?php while ($u = mysqli_fetch_assoc($usuarios)) { ?>
+                    <tr>
+                        <th scope="row"><?php echo h($u["usuario"]); ?></th>
+                        <td><?php echo h($u["correo"]); ?></td>
+                        <td><?php echo h($u["escuela"]); ?></td>
+                        <td class="text-center"><?php echo h($u["origen"]); ?></td>
+                        <td class="text-center"><?php echo h($nombres_rol[$u["rol"]]); ?></td>
+                        <td><?php echo h(substr($u["fecha_alta"], 0, 10)); ?></td>
+                        <td class="text-center">
+<?php if ($u["rol"] != "admin") { ?>
+                            <form action="usuario_eliminar.php" method="post" class="d-inline"
+                                onsubmit="return confirm('¿Eliminar al usuario <?php echo h($u["usuario"]); ?>?');">
+                                <input type="hidden" name="id" value="<?php echo (int)$u["id"]; ?>">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            </form>
+<?php } else { ?>
+                            <span class="text-muted small">—</span>
+<?php } ?>
+                        </td>
+                    </tr>
+<?php } ?>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+<?php require("inc/pie.php"); ?>

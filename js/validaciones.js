@@ -1,12 +1,11 @@
+/* Validaciones con expresiones regulares. Si todo es correcto, el formulario se envía a PHP;
+   si hay errores, se muestran junto a cada campo y no se envía. */
+
 function mostrarError(campo, mensaje, texto) {
     campo.classList.add("campo-invalido");
     campo.classList.remove("campo-valido");
     mensaje.textContent = texto;
     mensaje.classList.add("visible");
-}
-
-function escribir(id, texto) {
-    document.getElementById(id).textContent = texto;
 }
 
 function mostrarValido(campo, mensaje) {
@@ -16,195 +15,205 @@ function mostrarValido(campo, mensaje) {
     mensaje.classList.remove("visible");
 }
 
+/* Revisa un campo contra una expresión regular. Devuelve true si es válido. */
+function validarRegex(campo, mensaje, valor, regex, textoVacio, textoError) {
+    if (valor === "") {
+        mostrarError(campo, mensaje, textoVacio);
+        return false;
+    }
+    if (!regex.test(valor)) {
+        mostrarError(campo, mensaje, textoError);
+        return false;
+    }
+    mostrarValido(campo, mensaje);
+    return true;
+}
 
-var formProducto = document.getElementById("formProducto");
+/* Botón Limpiar: vacía los campos (los de solo lectura se respetan) y quita los mensajes. */
+function activarLimpiar(formulario) {
+    var boton = document.getElementById("btnLimpiar");
+    if (!boton) return;
 
-if (formProducto) {
-    var codigo = document.getElementById("codigo");
-    var nombre = document.getElementById("nombre");
-    var categoria = document.getElementById("categoria");
-    var precio = document.getElementById("precio");
-    var existencias = document.getElementById("existencias");
-    var descripcion = document.getElementById("descripcion");
-    var imagen = document.getElementById("imagen");
+    boton.onclick = function () {
+        var campos = formulario.querySelectorAll("input, select, textarea");
+        var mensajes = formulario.querySelectorAll(".mensaje-error");
+        var i;
 
-    var errorCodigo = document.getElementById("errorCodigo");
-    var errorNombre = document.getElementById("errorNombre");
-    var errorCategoria = document.getElementById("errorCategoria");
-    var errorPrecio = document.getElementById("errorPrecio");
-    var errorExistencias = document.getElementById("errorExistencias");
-    var errorDescripcion = document.getElementById("errorDescripcion");
-    var errorImagen = document.getElementById("errorImagen");
-
-    var resumenDatos = document.getElementById("resumenDatos");
-    var avisoInicial = document.getElementById("avisoInicial");
-
-    formProducto.onsubmit = function (evento) {
-        evento.preventDefault();
-
-        var valido = true;
-        var codigoLimpio = codigo.value.trim().toUpperCase();
-        var nombreLimpio = nombre.value.trim();
-        var descripcionLimpia = descripcion.value.trim();
-        var precioNumero = parseFloat(precio.value);
-        var existenciasNumero = parseInt(existencias.value, 10);
-
-        if (codigoLimpio === "") {
-            mostrarError(codigo, errorCodigo, "Escribe el código del producto.");
-            valido = false;
-        } else if (!/^[A-Za-z]{3}-[0-9]{3}$/.test(codigoLimpio)) {
-            mostrarError(codigo, errorCodigo, "Usa el formato ESC-017: tres letras, guion y tres dígitos.");
-            valido = false;
-        } else {
-            codigo.value = codigoLimpio;
-            mostrarValido(codigo, errorCodigo);
-        }
-
-        if (nombreLimpio === "") {
-            mostrarError(nombre, errorNombre, "Escribe el nombre del producto.");
-            valido = false;
-        } else if (!/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{3,60}$/.test(nombreLimpio)) {
-            mostrarError(nombre, errorNombre, "Usa únicamente letras y espacios (3 a 60 caracteres).");
-            valido = false;
-        } else {
-            mostrarValido(nombre, errorNombre);
-        }
-
-        if (categoria.value === "") {
-            mostrarError(categoria, errorCategoria, "Selecciona una categoría.");
-            valido = false;
-        } else {
-            mostrarValido(categoria, errorCategoria);
-        }
-
-        if (precio.value === "") {
-            mostrarError(precio, errorPrecio, "Escribe el precio del producto.");
-            valido = false;
-        } else if (isNaN(precioNumero) || precioNumero <= 0 || precioNumero > 50000) {
-            mostrarError(precio, errorPrecio, "El precio debe ser mayor que 0 y menor o igual a 50,000.");
-            valido = false;
-        } else {
-            mostrarValido(precio, errorPrecio);
-        }
-
-        if (existencias.value === "") {
-            mostrarError(existencias, errorExistencias, "Escribe la cantidad disponible.");
-            valido = false;
-        } else if (!/^[0-9]+$/.test(existencias.value) || existenciasNumero > 9999) {
-            mostrarError(existencias, errorExistencias, "Escribe un número entero entre 0 y 9,999.");
-            valido = false;
-        } else {
-            mostrarValido(existencias, errorExistencias);
-        }
-
-        if (descripcionLimpia === "") {
-            mostrarError(descripcion, errorDescripcion, "Escribe la descripción del producto.");
-            valido = false;
-        } else if (descripcionLimpia.length < 10 || descripcionLimpia.length > 200) {
-            mostrarError(descripcion, errorDescripcion, "La descripción debe tener entre 10 y 200 caracteres.");
-            valido = false;
-        } else {
-            mostrarValido(descripcion, errorDescripcion);
-        }
-
-        if (imagen.files.length === 0) {
-            mostrarError(imagen, errorImagen, "Selecciona una imagen del producto.");
-            valido = false;
-        } else if (!/\.(jpg|jpeg|png|svg|webp)$/i.test(imagen.files[0].name)) {
-            mostrarError(imagen, errorImagen, "Selecciona un archivo JPG, JPEG, PNG, SVG o WEBP.");
-            valido = false;
-        } else {
-            mostrarValido(imagen, errorImagen);
-        }
-
-        if (valido === false) {
-            resumenDatos.classList.remove("visible");
-            avisoInicial.classList.remove("d-none");
-            return;
-        }
-
-        /* Se muestra en pantalla lo que el usuario capturo. */
-        escribir("salidaCodigo", codigoLimpio);
-        escribir("salidaNombre", nombreLimpio);
-        escribir("salidaCategoria", categoria.value);
-        escribir("salidaPrecio", "$" + precioNumero.toFixed(2));
-        escribir("salidaExistencias", existenciasNumero);
-        escribir("salidaValor", "$" + (precioNumero * existenciasNumero).toFixed(2));
-        escribir("salidaDescripcion", descripcionLimpia);
-        escribir("salidaImagen", imagen.files[0].name);
-        escribir("salidaEstado", existenciasNumero < 10 ? "Existencia baja" : "Disponible");
-
-        avisoInicial.classList.add("d-none");
-        resumenDatos.classList.add("visible");
-        document.getElementById("resultado").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    };
-
-    formProducto.onreset = function () {
-        window.setTimeout(function () {
-            var campos = formProducto.querySelectorAll("input, select, textarea");
-            var mensajes = formProducto.querySelectorAll(".mensaje-error");
-            var i;
-
-            for (i = 0; i < campos.length; i++) {
-                campos[i].classList.remove("campo-invalido");
-                campos[i].classList.remove("campo-valido");
+        for (i = 0; i < campos.length; i++) {
+            if (campos[i].type === "hidden" || campos[i].readOnly) continue;
+            if (campos[i].tagName === "SELECT") {
+                campos[i].selectedIndex = 0;
+            } else {
+                campos[i].value = "";
             }
+            campos[i].classList.remove("campo-invalido");
+            campos[i].classList.remove("campo-valido");
+        }
 
-            for (i = 0; i < mensajes.length; i++) {
-                mensajes[i].textContent = "";
-                mensajes[i].classList.remove("visible");
-            }
-
-            resumenDatos.classList.remove("visible");
-            avisoInicial.classList.remove("d-none");
-        }, 0);
+        for (i = 0; i < mensajes.length; i++) {
+            mensajes[i].textContent = "";
+            mensajes[i].classList.remove("visible");
+        }
     };
 }
 
 
-var formAdmin = document.getElementById("formAdmin");
+/* ---------- Formulario de producto ---------- */
 
-if (formAdmin) {
-    var correo = document.getElementById("correoAdmin");
-    var contrasena = document.getElementById("contrasenaAdmin");
-    var errorCorreo = document.getElementById("errorCorreoAdmin");
-    var errorContrasena = document.getElementById("errorContrasenaAdmin");
-    var resumenAcceso = document.getElementById("resumenAcceso");
+var formProducto = document.getElementById("formProducto");
 
-    formAdmin.onsubmit = function (evento) {
-        evento.preventDefault();
+if (formProducto) {
+    activarLimpiar(formProducto);
+
+    formProducto.onsubmit = function (evento) {
+        var codigo = document.getElementById("codigo");
+        var nombre = document.getElementById("nombre");
+        var categoria = document.getElementById("categoria");
+        var precio = document.getElementById("precio");
+        var existencias = document.getElementById("existencias");
+        var descripcion = document.getElementById("descripcion");
+        var imagen = document.getElementById("imagen");
+        var imagenActual = document.getElementById("imagen_actual");
 
         var valido = true;
-        var correoLimpio = correo.value.trim();
-        var contrasenaLimpio = contrasena.value.trim();
+        var codigoLimpio = codigo.value.trim().toUpperCase();
+        var precioNumero = parseFloat(precio.value);
 
-        if (correoLimpio === "") {
-            mostrarError(correo, errorCorreo, "Escribe el correo electrónico.");
-            valido = false;
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correoLimpio)) {
-            mostrarError(correo, errorCorreo, "Escribe un correo con formato válido, por ejemplo usuario@dominio.mx.");
+        if (!validarRegex(codigo, document.getElementById("errorCodigo"), codigoLimpio, /^[A-Z]{3}-[0-9]{3}$/,
+                "Escribe el código del producto.", "Usa el formato ESC-017: tres letras, guion y tres dígitos.")) {
             valido = false;
         } else {
-            mostrarValido(correo, errorCorreo);
+            codigo.value = codigoLimpio;
         }
 
-        if (contrasena.value === "") {
-            mostrarError(contrasena, errorContrasena, "Escribe la contraseña.");
+        if (!validarRegex(nombre, document.getElementById("errorNombre"), nombre.value.trim(),
+                /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 ]{3,60}$/,
+                "Escribe el nombre del producto.", "Usa solo letras, números y espacios (3 a 60 caracteres).")) {
             valido = false;
-        } else if (contrasena.value.length < 6) {
-            mostrarError(contrasena, errorContrasena, "La contraseña debe tener al menos 6 caracteres.");
+        }
+
+        if (categoria.value === "") {
+            mostrarError(categoria, document.getElementById("errorCategoria"), "Selecciona una categoría.");
             valido = false;
         } else {
-            mostrarValido(contrasena, errorContrasena);
+            mostrarValido(categoria, document.getElementById("errorCategoria"));
+        }
+
+        if (!validarRegex(precio, document.getElementById("errorPrecio"), precio.value.trim(),
+                /^[0-9]{1,5}(\.[0-9]{1,2})?$/,
+                "Escribe el precio del producto.", "Escribe un precio válido, con hasta 2 decimales.")) {
+            valido = false;
+        } else if (precioNumero <= 0 || precioNumero > 50000) {
+            mostrarError(precio, document.getElementById("errorPrecio"), "El precio debe ser mayor que 0 y menor o igual a 50,000.");
+            valido = false;
+        }
+
+        if (!validarRegex(existencias, document.getElementById("errorExistencias"), existencias.value.trim(),
+                /^[0-9]{1,4}$/,
+                "Escribe la cantidad disponible.", "Escribe un número entero entre 0 y 9,999.")) {
+            valido = false;
+        }
+
+        if (!validarRegex(descripcion, document.getElementById("errorDescripcion"), descripcion.value.trim(),
+                /^[^<>]{10,200}$/,
+                "Escribe la descripción del producto.", "La descripción debe tener entre 10 y 200 caracteres y no puede llevar < ni >.")) {
+            valido = false;
+        }
+
+        /* La imagen es obligatoria, salvo que se esté modificando un producto que ya tiene una. */
+        if (imagen.files.length === 0) {
+            if (imagenActual.value === "") {
+                mostrarError(imagen, document.getElementById("errorImagen"), "Selecciona una imagen del producto.");
+                valido = false;
+            } else {
+                mostrarValido(imagen, document.getElementById("errorImagen"));
+            }
+        } else if (!/\.(jpg|jpeg|png|svg|webp)$/i.test(imagen.files[0].name)) {
+            mostrarError(imagen, document.getElementById("errorImagen"), "Selecciona un archivo JPG, JPEG, PNG, SVG o WEBP.");
+            valido = false;
+        } else {
+            mostrarValido(imagen, document.getElementById("errorImagen"));
         }
 
         if (valido === false) {
-            resumenAcceso.classList.remove("visible");
-            return;
+            evento.preventDefault();
+        }
+    };
+}
+
+
+/* ---------- Formulario de usuario (registro de cliente y alta por el administrador) ---------- */
+
+var formUsuario = document.getElementById("formUsuario");
+
+if (formUsuario) {
+    activarLimpiar(formUsuario);
+
+    formUsuario.onsubmit = function (evento) {
+        var usuario = document.getElementById("usuario");
+        var correo = document.getElementById("correo");
+        var contrasena = document.getElementById("contrasena");
+        var escuela = document.getElementById("escuela");
+        var valido = true;
+
+        if (!validarRegex(usuario, document.getElementById("errorUsuario"), usuario.value.trim(),
+                /^[A-Za-z0-9_]{4,20}$/,
+                "Escribe el nombre de usuario.", "Usa de 4 a 20 caracteres: letras, números o guion bajo.")) {
+            valido = false;
         }
 
-        escribir("salidaCorreoAdmin", correoLimpio);
-        escribir("salidaContrasenaAdmin", contrasenaLimpio);
-        resumenAcceso.classList.add("visible");
+        if (!validarRegex(correo, document.getElementById("errorCorreo"), correo.value.trim(),
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                "Escribe el correo electrónico.", "Escribe un correo con formato válido, por ejemplo usuario@dominio.mx.")) {
+            valido = false;
+        }
+
+        if (!validarRegex(contrasena, document.getElementById("errorContrasena"), contrasena.value,
+                /^(?=.*[A-Za-z])(?=.*[0-9]).{8,20}$/,
+                "Escribe la contraseña.", "Debe tener de 8 a 20 caracteres, con al menos una letra y un número.")) {
+            valido = false;
+        }
+
+        if (escuela.value === "") {
+            mostrarError(escuela, document.getElementById("errorEscuela"), "Selecciona tu escuela de procedencia.");
+            valido = false;
+        } else {
+            mostrarValido(escuela, document.getElementById("errorEscuela"));
+        }
+
+        if (valido === false) {
+            evento.preventDefault();
+        }
+    };
+}
+
+
+/* ---------- Formulario de inicio de sesión ---------- */
+
+var formLogin = document.getElementById("formLogin");
+
+if (formLogin) {
+    activarLimpiar(formLogin);
+
+    formLogin.onsubmit = function (evento) {
+        var correo = document.getElementById("correo");
+        var contrasena = document.getElementById("contrasena");
+        var valido = true;
+
+        if (!validarRegex(correo, document.getElementById("errorCorreo"), correo.value.trim(),
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                "Escribe el correo electrónico.", "Escribe un correo con formato válido, por ejemplo usuario@dominio.mx.")) {
+            valido = false;
+        }
+
+        if (!validarRegex(contrasena, document.getElementById("errorContrasena"), contrasena.value,
+                /^.{8,20}$/,
+                "Escribe la contraseña.", "La contraseña tiene de 8 a 20 caracteres.")) {
+            valido = false;
+        }
+
+        if (valido === false) {
+            evento.preventDefault();
+        }
     };
 }

@@ -10,7 +10,7 @@
     "usr_eliminado" => array("success", "El usuario fue eliminado."),
     "usr_error" => array("danger", "No se pudo eliminar el usuario.")
 );
-$msg = (isset($_GET["msg"]) && isset($mensajes[$_GET["msg"]])) ? $mensajes[$_GET["msg"]] : null;
+    $msg = (isset($_GET["msg"]) && isset($mensajes[$_GET["msg"]])) ? $mensajes[$_GET["msg"]] : null;
     
     $titulo = "Usuarios registrados";
     $pagina = "usuarios";

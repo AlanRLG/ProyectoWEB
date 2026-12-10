@@ -81,7 +81,6 @@ ProyectoWEB/
 ├── css/estilos.css
 ├── js/validaciones.js        Validaciones en el navegador
 ├── img/                      institucional, logos y productos
-├── Evidencias/               Documentación del proyecto
 └── vendor/bootstrap/         Bootstrap 5.3.3 (local, funciona sin Internet)
 ```
 

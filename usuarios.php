@@ -1,14 +1,14 @@
 <?php
-    require("inc/sesion.php");
+    require("sesion.php");
     requiere_rol(array("admin"));
 
     $usuarios = mysqli_query($conexion, "SELECT id, usuario, correo, escuela, origen, rol, fecha_alta FROM usuarios
-        ORDER BY FIELD(rol, 'admin', 'almacen', 'cliente'), usuario");
+        ORDER BY rol, usuario");
     $nombres_rol = array("admin" => "Administrador", "almacen" => "Encargado de almacén", "cliente" => "Cliente");
 
     $titulo = "Usuarios registrados";
     $pagina = "usuarios";
-    require("inc/encabezado.php");
+    require("encabezado.php");
 ?>
 
     <main class="container pb-4">
@@ -17,6 +17,11 @@
             <h2 class="mb-0">Usuarios</h2>
             <a href="usuario_formulario.php" class="btn btn-guinda">Dar de alta usuario</a>
         </div>
+
+<?php if (isset($_SESSION["mensaje_alta_usuario"])) { ?>
+        <p class="alert alert-success" role="status"><?php echo h($_SESSION["mensaje_alta_usuario"]); ?></p>
+<?php unset($_SESSION["mensaje_alta_usuario"]); ?>
+<?php } ?>
 
         <div class="table-responsive shadow-sm rounded bg-white">
             <table class="table table-striped table-hover align-middle mb-0 tabla-inventario">
@@ -60,4 +65,4 @@
 
     </main>
 
-<?php require("inc/pie.php"); ?>
+<?php require("pie.php"); ?>

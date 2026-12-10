@@ -1,7 +1,6 @@
 <?php
-    require("inc/sesion.php");
+    require("sesion.php");
 
-    // Si ya inició sesión, se manda a su página
     if (isset($_SESSION["rol"])) {
         header("Location: " . ($_SESSION["rol"] == "cliente" ? "catalogo.php" : "panel.php"));
         exit;
@@ -18,17 +17,20 @@
         $consulta = mysqli_prepare($conexion, $sql);
         mysqli_stmt_bind_param($consulta, "s", $correo);
         mysqli_stmt_execute($consulta);
-        mysqli_stmt_bind_result($consulta, $id, $usuario, $contrasenaH, $rol);
-        $existe = mysqli_stmt_fetch($consulta);
+        $resultado = mysqli_stmt_get_result($consulta);
+        $cuenta = mysqli_fetch_assoc($resultado);
         mysqli_stmt_close($consulta);
 
-        // password_verify compara la contraseña escrita contra el hash guardado con password_hash
-        if ($existe && password_verify($contrasena, $contrasenaH)) {
+        if ($cuenta && password_verify($contrasena, $cuenta["contrasena"])) {
             session_regenerate_id(true);
-            $_SESSION["id"] = $id;
-            $_SESSION["usuario"] = $usuario;
-            $_SESSION["rol"] = $rol;
-            header("Location: " . ($rol == "cliente" ? "catalogo.php" : "panel.php"));
+            $_SESSION["id"] = $cuenta["id"];
+            $_SESSION["usuario"] = $cuenta["usuario"];
+            $_SESSION["rol"] = $cuenta["rol"];
+            if ($cuenta["rol"] == "cliente") {
+                header("Location: catalogo.php");
+            } else {
+                header("Location: panel.php");
+            }
             exit;
         }
         $error = "Correo o contraseña incorrectos.";
@@ -36,7 +38,7 @@
 
     $titulo = "Iniciar sesión";
     $pagina = "sesion";
-    require("inc/encabezado.php");
+    require("encabezado.php");
 ?>
 
     <main class="container pb-4">
@@ -51,6 +53,11 @@
                         <p class="text-muted mb-0">Ingresa con tu correo y contraseña.</p>
                     </div>
 
+<?php if (isset($_SESSION["mensaje_registro"])) { ?>
+                    <p class="alert alert-success" role="status"><?php echo h($_SESSION["mensaje_registro"]); ?></p>
+<?php unset($_SESSION["mensaje_registro"]); ?>
+<?php } ?>
+
 <?php if ($error != "") { ?>
                     <div class="alert alert-danger" role="alert"><?php echo h($error); ?></div>
 <?php } ?>
@@ -61,7 +68,7 @@
                                 Correo electrónico <span class="obligatorio" aria-hidden="true">*</span>
                             </label>
                             <input type="email" class="form-control" id="correo" name="correo"
-                                value="<?php echo h($correo); ?>" placeholder="usuario@dominio.mx"
+                                value="<?php echo h($correo); ?>" placeholder="usuario@gmail.com"
                                 autocomplete="username" aria-describedby="errorCorreo">
                             <p class="mensaje-error" id="errorCorreo" role="alert"></p>
                         </div>
@@ -88,4 +95,4 @@
 
     </main>
 
-<?php require("inc/pie.php"); ?>
+<?php require("pie.php"); ?>

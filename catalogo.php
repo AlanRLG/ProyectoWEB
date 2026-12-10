@@ -1,12 +1,11 @@
 <?php
-    require("inc/sesion.php");
+    require("sesion.php");
     $titulo = "Catálogo de productos";
     $pagina = "catalogo";
-    require("inc/encabezado.php");
+    require("encabezado.php");
 
-    // Los productos se leen de la base de datos, agrupados por categoría
     $resultado = mysqli_query($conexion, "SELECT codigo, nombre, categoria, precio, existencias, descripcion, imagen
-        FROM productos ORDER BY FIELD(categoria, 'Ropa', 'Accesorios', 'Coleccionables', 'Papelería'), categoria, codigo");
+        FROM productos ORDER BY categoria, codigo");
     $categoria_actual = "";
     $contador = 0;
 ?>
@@ -56,4 +55,4 @@
 
     </main>
 
-<?php require("inc/pie.php"); ?>
+<?php require("pie.php"); ?>

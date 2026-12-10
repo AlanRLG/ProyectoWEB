@@ -1,6 +1,5 @@
 <?php
-    // Formulario de producto. Lo usan producto_formulario.php y el panel del encargado.
-    // Espera el arreglo $p con: modo, codigo, nombre, categoria, precio, existencias, descripcion, imagen_actual
+
     $editando = ($p["modo"] == "editar");
 ?>
                     <form id="formProducto" action="producto_confirmar.php" method="post" enctype="multipart/form-data" novalidate>

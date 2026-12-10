@@ -1,9 +1,9 @@
 <?php
-    require("inc/sesion.php");
+    require("sesion.php");
     $titulo = "Inicio";
     $pagina = "inicio";
     $sin_encabezado = true;
-    require("inc/encabezado.php");
+    require("encabezado.php");
 ?>
 
     <main class="container my-5">
@@ -18,7 +18,6 @@
             <p class="fst-italic fs-5 mb-4">“La Técnica al Servicio de la Patria”</p>
             <a href="catalogo.php" class="btn btn-guinda px-4">Explorar el catálogo</a>
         </section>
-
 
         <div id="carruselOfertas" class="carousel slide shadow rounded overflow-hidden" data-bs-ride="carousel">
 
@@ -97,8 +96,6 @@
             </button>
         </div>
 
-
-
         <section class="mt-5" aria-labelledby="titulo-institucional">
             <h2 id="titulo-institucional" class="mb-4">Conoce al Politécnico y a ESCOM</h2>
 
@@ -148,4 +145,4 @@
 
     </main>
 
-<?php require("inc/pie.php"); ?>
+<?php require("pie.php"); ?>

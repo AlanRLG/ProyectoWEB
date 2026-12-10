@@ -1,6 +1,6 @@
 <?php
-    require("inc/sesion.php");
-    require("inc/validar.php");
+    require("sesion.php");
+    require("validar.php");
     requiere_rol(array("admin", "almacen"));
 
     if ($_SERVER["REQUEST_METHOD"] != "POST") {
@@ -19,12 +19,11 @@
         "imagen" => trim($_POST["imagen_actual"])
     );
 
-    // Imagen: si se eligió un archivo, se sube a img/productos/ y solo se guarda su nombre
     $errores = array();
     if (isset($_FILES["imagen"]) && $_FILES["imagen"]["error"] == UPLOAD_ERR_OK) {
         $nombre_imagen = preg_replace('/[^A-Za-z0-9._-]/', "_", basename($_FILES["imagen"]["name"]));
         if (!preg_match('/\.(jpg|jpeg|png|svg|webp)$/i', $nombre_imagen)) {
-            $d["imagen"] = "";   // validar_producto() avisará que la imagen no es válida
+            $d["imagen"] = "";
         } elseif (!move_uploaded_file($_FILES["imagen"]["tmp_name"], "img/productos/" . $nombre_imagen)) {
             $errores[] = "No se pudo subir la imagen. Revisa que la carpeta img/productos tenga permiso de escritura.";
         } else {
@@ -39,12 +38,11 @@
         $consulta = mysqli_prepare($conexion, $sql);
         mysqli_stmt_bind_param($consulta, "s", $d["codigo"]);
         mysqli_stmt_execute($consulta);
-        mysqli_stmt_store_result($consulta);
-        if (mysqli_stmt_num_rows($consulta) > 0) $errores[] = "Ya existe un producto con el código " . $d["codigo"] . ".";
+        $resultado = mysqli_stmt_get_result($consulta);
+        if (mysqli_fetch_assoc($resultado)) $errores[] = "Ya existe un producto con el código " . $d["codigo"] . ".";
         mysqli_stmt_close($consulta);
     }
 
-    // Campos ocultos para pasar los datos al siguiente paso (Aceptar) o de regreso al formulario (Modificar)
     $ocultos = "";
     foreach (array("modo", "codigo", "nombre", "categoria", "precio", "existencias", "descripcion") as $campo) {
         $ocultos .= '<input type="hidden" name="' . $campo . '" value="' . h($d[$campo]) . '">' . "\n";
@@ -53,7 +51,7 @@
 
     $titulo = "Confirmar datos del producto";
     $pagina = "producto";
-    require("inc/encabezado.php");
+    require("encabezado.php");
 ?>
 
     <main class="container pb-4">
@@ -108,4 +106,4 @@
 
     </main>
 
-<?php require("inc/pie.php"); ?>
+<?php require("pie.php"); ?>

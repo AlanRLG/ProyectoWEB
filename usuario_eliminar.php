@@ -1,10 +1,10 @@
 <?php
-    require("inc/sesion.php");
+    require("sesion.php");
     requiere_rol(array("admin"));
 
     $resultado = "usr_error";
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        // Los administradores no se pueden eliminar desde aquí
+
         $sql = "DELETE FROM usuarios WHERE id = ? AND rol <> 'admin'";
         $consulta = mysqli_prepare($conexion, $sql);
         mysqli_stmt_bind_param($consulta, "i", $_POST["id"]);

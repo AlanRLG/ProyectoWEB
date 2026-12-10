@@ -1,6 +1,3 @@
--- Base de datos de la Tienda IPN (Sistema de Control de Inventario)
--- Importar desde phpMyAdmin (pestaña "Importar") o con:  mysql -u root < sql/tienda_ipn.sql
--- Se puede importar varias veces sin duplicar datos.
 
 SET NAMES utf8mb4;
 
@@ -28,14 +25,10 @@ CREATE TABLE IF NOT EXISTS productos (
     imagen VARCHAR(100) NOT NULL
 );
 
--- Usuarios de ejemplo (las contraseñas están cifradas con password_hash)
---   admin@escom.ipn.mx    contraseña: Admin123    (administrador)
---   almacen@escom.ipn.mx  contraseña: Almacen123  (encargado de almacén)
 INSERT IGNORE INTO usuarios (usuario, correo, contrasena, escuela, origen, rol) VALUES
 ('administrador', 'admin@escom.ipn.mx', '$2y$10$wxwlKLx94Ei.hle7IpKIp.n.1ocWIFrEtzLvdaadOwlWn3drNsVxa', 'ESCOM', 'IPN', 'admin'),
 ('encargado', 'almacen@escom.ipn.mx', '$2y$10$bZZW9XtLv9OvGuzKfdxG/OHN4RAIB6V9xPXmVv086vSWKhM5g8ECm', 'ESCOM', 'IPN', 'almacen');
 
--- Los 16 productos del catálogo
 INSERT IGNORE INTO productos (codigo, nombre, categoria, precio, existencias, descripcion, imagen) VALUES
 ('ESC-001', 'Chamarra ESCOM Azul', 'Ropa', 599.00, 18, 'Chamarra institucional de poliéster con forro interior y logotipo bordado. Tallas CH a XG.', 'ESC-001.WEBP'),
 ('ESC-002', 'Chamarra IPN Guinda', 'Ropa', 549.00, 12, 'Chamarra guinda con escudo del Politécnico en el pecho y cierre completo.', 'ESC-002.JPG'),

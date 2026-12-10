@@ -1,6 +1,3 @@
-/* Validaciones con expresiones regulares. Si todo es correcto, el formulario se envía a PHP;
-   si hay errores, se muestran junto a cada campo y no se envía. */
-
 function mostrarError(campo, mensaje, texto) {
     campo.classList.add("campo-invalido");
     campo.classList.remove("campo-valido");
@@ -15,7 +12,6 @@ function mostrarValido(campo, mensaje) {
     mensaje.classList.remove("visible");
 }
 
-/* Revisa un campo contra una expresión regular. Devuelve true si es válido. */
 function validarRegex(campo, mensaje, valor, regex, textoVacio, textoError) {
     if (valor === "") {
         mostrarError(campo, mensaje, textoVacio);
@@ -29,7 +25,6 @@ function validarRegex(campo, mensaje, valor, regex, textoVacio, textoError) {
     return true;
 }
 
-/* Botón Limpiar: vacía los campos (los de solo lectura se respetan) y quita los mensajes. */
 function activarLimpiar(formulario) {
     var boton = document.getElementById("btnLimpiar");
     if (!boton) return;
@@ -58,7 +53,6 @@ function activarLimpiar(formulario) {
 }
 
 
-/* ---------- Formulario de producto ---------- */
 
 var formProducto = document.getElementById("formProducto");
 
@@ -120,7 +114,6 @@ if (formProducto) {
             valido = false;
         }
 
-        /* La imagen es obligatoria, salvo que se esté modificando un producto que ya tiene una. */
         if (imagen.files.length === 0) {
             if (imagenActual.value === "") {
                 mostrarError(imagen, document.getElementById("errorImagen"), "Selecciona una imagen del producto.");
@@ -142,7 +135,6 @@ if (formProducto) {
 }
 
 
-/* ---------- Formulario de usuario (registro de cliente y alta por el administrador) ---------- */
 
 var formUsuario = document.getElementById("formUsuario");
 
@@ -188,7 +180,6 @@ if (formUsuario) {
 }
 
 
-/* ---------- Formulario de inicio de sesión ---------- */
 
 var formLogin = document.getElementById("formLogin");
 

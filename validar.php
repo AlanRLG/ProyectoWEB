@@ -1,6 +1,4 @@
 <?php
-    // Validación en el servidor (las mismas expresiones regulares que js/validaciones.js).
-    // Devuelven un arreglo con los mensajes de error; si está vacío, todo es válido.
 
     function validar_producto($d) {
         global $categorias;

@@ -1,7 +1,5 @@
 <?php
-    // Antes de incluirlo, cada página define:
-    //   $titulo  -> texto de la pestaña y del encabezado (si no se define $sin_encabezado)
-    //   $pagina  -> nombre del enlace del menú que se marca como activo
+
     if (!isset($pagina)) $pagina = "";
     $rol = isset($_SESSION["rol"]) ? $_SESSION["rol"] : "";
 ?>

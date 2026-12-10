@@ -1,14 +1,18 @@
 <?php
-    // Se incluye al inicio de cada página: abre la sesión y la conexión a la BD
-    session_start();
-    require(__DIR__ . "/../config.php");
 
-    // Escapa texto antes de imprimirlo en HTML
+    session_start();
+
+    if (isset($_SESSION["rol"])) {
+        header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+        header("Pragma: no-cache");
+    }
+
+    require("config.php");
+
     function h($texto) {
         return htmlspecialchars($texto, ENT_QUOTES, "UTF-8");
     }
 
-    // Solo deja pasar a los usuarios con alguno de los roles indicados
     function requiere_rol($roles) {
         if (!isset($_SESSION["rol"]) || !in_array($_SESSION["rol"], $roles)) {
             header("Location: iniciar_sesion.php");
@@ -16,7 +20,6 @@
         }
     }
 
-    // Un producto tiene existencias bajas cuando le quedan menos de 10 piezas
     $limite_bajo = 10;
 
     $categorias = array("Ropa", "Accesorios", "Coleccionables", "Papelería");

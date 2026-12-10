@@ -1,5 +1,5 @@
 <?php
-    require("inc/sesion.php");
+    require("sesion.php");
     requiere_rol(array("admin", "almacen"));
 
     $es_admin = ($_SESSION["rol"] == "admin");
@@ -12,14 +12,19 @@
     );
     $msg = (isset($_GET["msg"]) && isset($mensajes[$_GET["msg"]])) ? $mensajes[$_GET["msg"]] : null;
 
-    // Indicadores calculados con lo que hay en la base de datos
-    $sql = "SELECT COUNT(*), COALESCE(SUM(existencias), 0), COALESCE(SUM(precio * existencias), 0),
-                   COALESCE(SUM(existencias < " . (int)$limite_bajo . "), 0) FROM productos";
-    $fila = mysqli_fetch_row(mysqli_query($conexion, $sql));
-    $total_productos = $fila[0];
-    $total_piezas = $fila[1];
-    $monto_invertido = $fila[2];
-    $total_bajos = $fila[3];
+    $total_productos = 0;
+    $total_piezas = 0;
+    $monto_invertido = 0;
+    $total_bajos = 0;
+    $inventario = mysqli_query($conexion, "SELECT precio, existencias FROM productos");
+    while ($producto = mysqli_fetch_assoc($inventario)) {
+        $total_productos++;
+        $total_piezas += $producto["existencias"];
+        $monto_invertido += $producto["precio"] * $producto["existencias"];
+        if ($producto["existencias"] < $limite_bajo) {
+            $total_bajos++;
+        }
+    }
 
     if ($es_admin) {
         $productos = mysqli_query($conexion, "SELECT * FROM productos ORDER BY codigo");
@@ -29,12 +34,17 @@
 
     $titulo = $es_admin ? "Panel del administrador" : "Panel del encargado de almacén";
     $pagina = "panel";
-    require("inc/encabezado.php");
+    require("encabezado.php");
 ?>
 
     <main class="container pb-4">
 
         <p class="lead">Hola, <strong><?php echo h($_SESSION["usuario"]); ?></strong>.</p>
+
+<?php if (isset($_SESSION["mensaje_producto"])) { ?>
+        <p class="alert alert-success" role="status"><?php echo h($_SESSION["mensaje_producto"]); ?></p>
+<?php unset($_SESSION["mensaje_producto"]); ?>
+<?php } ?>
 
 <?php if ($msg) { ?>
         <div class="alert alert-<?php echo $msg[0]; ?>" role="status"><?php echo h($msg[1]); ?></div>
@@ -89,7 +99,10 @@
             </div>
 <?php } else { ?>
         <section id="bajas" class="mb-5">
-            <h2 class="mb-3">Productos con existencias bajas (<?php echo $total_bajos; ?>)</h2>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="mb-0">Productos con existencias bajas (<?php echo $total_bajos; ?>)</h2>
+                <a href="producto_formulario.php" class="btn btn-guinda">Registrar producto</a>
+            </div>
 <?php } ?>
 
             <div class="table-responsive shadow-sm rounded bg-white">
@@ -143,17 +156,6 @@
 <?php } ?>
         </section>
 
-<?php if (!$es_admin) { ?>
-        <section id="alta-producto" class="panel-formulario">
-            <h2 class="mb-3">Registrar producto</h2>
-<?php
-    $p = array("modo" => "alta", "codigo" => "", "nombre" => "", "categoria" => "", "precio" => "",
-               "existencias" => "", "descripcion" => "", "imagen_actual" => "");
-    require("inc/form_producto.php");
-?>
-        </section>
-<?php } ?>
-
     </main>
 
-<?php require("inc/pie.php"); ?>
+<?php require("pie.php"); ?>

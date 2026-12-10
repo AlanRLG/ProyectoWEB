@@ -1,5 +1,5 @@
 <?php
-    require("inc/sesion.php");
+    require("sesion.php");
     requiere_rol(array("admin"));
 
     $resultado = "prod_error";

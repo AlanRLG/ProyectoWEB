@@ -1,11 +1,16 @@
 <?php
-    require("inc/sesion.php");
+    require("sesion.php");
+
+    if (isset($_SESSION["rol"]) && $_SESSION["rol"] != "admin") {
+        header("Location: index.php");
+        exit;
+    }
 
     $es_admin = (isset($_SESSION["rol"]) && $_SESSION["rol"] == "admin");
 
-    $u = array("usuario" => "", "correo" => "", "contrasena" => "", "escuela" => "", "rol" => "cliente");
+    $u = array("usuario" => "", "correo" => "", "escuela" => "", "rol" => "cliente");
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        // Regresó desde la pantalla de confirmación con el botón Modificar
+
         foreach ($u as $campo => $valor) {
             if (isset($_POST[$campo])) $u[$campo] = $_POST[$campo];
         }
@@ -13,7 +18,7 @@
 
     $titulo = $es_admin ? "Alta de usuario" : "Registro de cliente";
     $pagina = $es_admin ? "usuarios" : "sesion";
-    require("inc/encabezado.php");
+    require("encabezado.php");
 ?>
 
     <main class="container pb-4">
@@ -55,7 +60,7 @@
                                 Correo electrónico <span class="obligatorio" aria-hidden="true">*</span>
                             </label>
                             <input type="email" class="form-control" id="correo" name="correo"
-                                value="<?php echo h($u["correo"]); ?>" placeholder="usuario@dominio.mx"
+                                value="<?php echo h($u["correo"]); ?>" placeholder="usuario@gmail.com"
                                 aria-describedby="errorCorreo">
                             <p class="mensaje-error" id="errorCorreo" role="alert"></p>
                         </div>
@@ -65,7 +70,7 @@
                                 Contraseña <span class="obligatorio" aria-hidden="true">*</span>
                             </label>
                             <input type="password" class="form-control" id="contrasena" name="contrasena"
-                                value="<?php echo h($u["contrasena"]); ?>" autocomplete="new-password"
+                                autocomplete="new-password"
                                 aria-describedby="errorContrasena ayudaContrasena">
                             <div id="ayudaContrasena" class="form-text">De 8 a 20 caracteres, con al menos una letra y un número.</div>
                             <p class="mensaje-error" id="errorContrasena" role="alert"></p>
@@ -96,4 +101,4 @@
 
     </main>
 
-<?php require("inc/pie.php"); ?>
+<?php require("pie.php"); ?>

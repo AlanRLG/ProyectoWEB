@@ -6,6 +6,12 @@
         ORDER BY rol, usuario");
     $nombres_rol = array("admin" => "Administrador", "almacen" => "Encargado de almacén", "cliente" => "Cliente");
 
+    $mensajes = array(
+    "usr_eliminado" => array("success", "El usuario fue eliminado."),
+    "usr_error" => array("danger", "No se pudo eliminar el usuario.")
+);
+$msg = (isset($_GET["msg"]) && isset($mensajes[$_GET["msg"]])) ? $mensajes[$_GET["msg"]] : null;
+    
     $titulo = "Usuarios registrados";
     $pagina = "usuarios";
     require("encabezado.php");
@@ -21,6 +27,10 @@
 <?php if (isset($_SESSION["mensaje_alta_usuario"])) { ?>
         <p class="alert alert-success" role="status"><?php echo h($_SESSION["mensaje_alta_usuario"]); ?></p>
 <?php unset($_SESSION["mensaje_alta_usuario"]); ?>
+<?php } ?>
+
+<?php if ($msg) { ?>
+        <p class="alert alert-<?php echo $msg[0]; ?>" role="status"><?php echo h($msg[1]); ?></p>
 <?php } ?>
 
         <div class="table-responsive shadow-sm rounded bg-white">

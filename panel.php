@@ -7,8 +7,6 @@
     $mensajes = array(
         "prod_eliminado" => array("success", "El producto fue eliminado."),
         "prod_error" => array("danger", "No se pudo eliminar el producto."),
-        "usr_eliminado" => array("success", "El usuario fue eliminado."),
-        "usr_error" => array("danger", "No se pudo eliminar el usuario.")
     );
     $msg = (isset($_GET["msg"]) && isset($mensajes[$_GET["msg"]])) ? $mensajes[$_GET["msg"]] : null;
 

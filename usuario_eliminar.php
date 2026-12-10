@@ -13,6 +13,6 @@
         }
         mysqli_stmt_close($consulta);
     }
-    header("Location: panel.php?msg=" . $resultado);
+    header("Location: usuarios.php?msg=" . $resultado);
     exit;
 ?>

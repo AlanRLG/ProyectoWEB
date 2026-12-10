@@ -29,7 +29,7 @@ Los clientes se registran solos desde **Iniciar Sesión → Regístrate como cli
 
 ## Qué ve cada usuario
 
-- **Visitante:** menú *Inicio*, *Catálogo* e *Iniciar Sesión*. Puede registrarse como cliente.
+- **Usuario (sin sesión):** menú *Inicio*, *Catálogo* e *Iniciar Sesión*. Puede registrarse como cliente.
 - **Cliente:** el catálogo y *Cerrar sesión*.
 - **Encargado de almacén:** *Panel* con solo los productos de existencias bajas (menos de 10 piezas) y el botón **Registrar producto**, que abre el formulario de registro (también está en el menú). Puede modificar un producto desde la tabla del panel.
 - **Administrador:** *Panel* con indicadores (cantidad de productos, piezas, monto invertido y existencias bajas), tabla de inventario con **Modificar** y **Eliminar**, registro de productos y la sección *Usuarios* para consultar, dar de alta (clientes o encargados) y eliminar usuarios.
@@ -52,7 +52,7 @@ Los datos se validan otra vez en el servidor (`validar.php`), por si JavaScript 
 - Acceso por roles con `requiere_rol()`: las páginas del panel, de usuarios y de eliminación solo abren con el rol correspondiente.
 - El rol lo decide el servidor: quien se registra por su cuenta siempre queda como cliente, y solo el administrador crea encargados.
 - Mientras hay una sesión iniciada, las páginas se envían con `Cache-Control: no-store`, así que al cerrar sesión y presionar “atrás” el navegador no muestra una copia guardada de las páginas protegidas.
-- Un cliente o encargado con la sesión abierta no puede usar el registro de usuarios (`usuario_formulario.php`, `usuario_confirmar.php` y `usuario_guardar.php` lo mandan al inicio); solo los visitantes y el administrador.
+- Un cliente o encargado con la sesión abierta no puede usar el registro de usuarios (`usuario_formulario.php`, `usuario_confirmar.php` y `usuario_guardar.php` lo mandan al inicio); solo quien no ha iniciado sesión y el administrador.
 
 ## Estructura
 

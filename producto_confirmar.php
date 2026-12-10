@@ -73,7 +73,7 @@
                         <button type="submit" class="btn btn-guinda px-4">Modificar</button>
                     </form>
 <?php } else { ?>
-                    <h2 class="mb-3">Hola “<?php echo h($_SESSION["usuario"]); ?>”, el producto que estás <?php echo ($d["modo"] == "editar") ? "modificando" : "registrando"; ?> es:</h2>
+                    <h2 class="mb-3">Hola <?php echo h($_SESSION["usuario"]); ?>, el producto que estás <?php echo ($d["modo"] == "editar") ? "modificando" : "registrando"; ?> es:</h2>
 
                     <div class="table-responsive">
                         <table class="table table-sm table-bordered align-middle mb-4">

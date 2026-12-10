@@ -79,7 +79,7 @@
                         <button type="submit" class="btn btn-guinda px-4">Modificar</button>
                     </form>
 <?php } else { ?>
-                    <h2 class="mb-3">Hola “<?php echo h($d["usuario"]); ?>”, los datos que estás registrando son:</h2>
+                    <h2 class="mb-3">Hola <?php echo h($d["usuario"]); ?>, los datos que estás registrando son:</h2>
 
                     <div class="table-responsive">
                         <table class="table table-sm table-bordered align-middle mb-4">
